@@ -87,7 +87,9 @@
   /* The column the portrait is set into. Wider than the measure because the
      photo eats part of it: the lines that run full width under the photo land
      at ~75 characters, the lines beside it at ~47. */
-  --column: 32em;
+  /* The column everything in the hero is set to, the portrait included.
+     In px, not em: it is read by elements at five different font sizes. */
+  --column: 608px;
   --portrait: 190px;
   --photo-gap: 24px;
   --gutter: 24px;
@@ -292,11 +294,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 /* ── Masthead ─────────────────────────────────────────────────────────── */
-/* The portrait is set into the text column rather than parked beside it: its
-   right edge is the column's right edge, the name and contact fill the space
-   to its left, and the prose carries on around it and closes underneath. The
-   column is one object, so the photo belongs to the page instead of sitting
-   next to it. */
+/* The name runs the width of the column on one line; the portrait is set into
+   the column below it, at the column's right edge, and everything after the
+   name - role, contact, prose - runs beside the photo and closes underneath
+   it. The column is one object, so the photo belongs to the page instead of
+   sitting next to it. */
 .hero-section { padding-top: 30px; }
 .hero-section::after { content: ""; display: block; clear: both; }
 .subsection-title { clear: both; }
@@ -320,13 +322,21 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.9); }
 }
 
-.hero-name {
-  font-size: 74px;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  margin: 0 0 10px;
+/* Sized to the width it has rather than to a breakpoint: the name runs the
+   column's width on one line at every viewport and is never broken in half. */
+.hero-name,
+.hero-section > .section-title {
+  max-width: var(--column);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
   font-weight: 400;
-  text-wrap: balance;
+  white-space: nowrap;
+}
+.hero-name { font-size: min(94px, calc(15.3vw - 7.4px)); }
+.hero-section > .section-title {
+  font-size: min(54px, calc(8.6vw - 4.4px));
+  letter-spacing: -0.02em;
 }
 .hero-role {
   font-family: var(--sans);
@@ -657,12 +667,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 @media (max-width: 819px) {
-  .hero-name { font-size: 58px; }
+
 }
 
 @media (max-width: 720px) {
   :root { --portrait: 176px; --photo-gap: 20px; }
-  .hero-name { font-size: 50px; }
 }
 
 @media (max-width: 819px) {
@@ -684,7 +693,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   }
   .hero-body,
   .about-body { max-width: none; }
-  .hero-name { font-size: 45px; }
+
   .hero-role { font-size: 15.5px; }
   .section-title { font-size: 33px; }
   .subsection-title { font-size: 20px; margin-top: 40px; }
