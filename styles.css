@@ -83,13 +83,21 @@
 
   --max-w: 680px;      /* the reading column, and the shell on small screens */
   --shell: 680px;      /* the page shell, which may exceed the measure */
-  --measure: 30.5em;   /* ~68 rendered characters of Newsreader at 19px */
-  /* The column the portrait is set into. Wider than the measure because the
-     photo eats part of it: the lines that run full width under the photo land
-     at ~75 characters, the lines beside it at ~47. */
-  /* The column everything in the hero is set to, the portrait included.
-     In px, not em: it is read by elements at five different font sizes. */
-  --column: 608px;
+  /* One type scale. Every size on the page is one of these seven steps,
+     plus the name, which is sized to the column. */
+  --t-xs:   12px;   /* uppercase labels and tags */
+  --t-sm:   14px;   /* footer, captions, chrome */
+  --t-ui:   17px;   /* navigation and byline links */
+  --t-md:   20px;   /* authors, venues, secondary copy */
+  --t-body: 23px;   /* prose and publication titles */
+  --t-h3:   28px;   /* headings inside a page */
+  --t-h2:   36px;   /* page titles */
+
+  /* Everything is set to the page's own width - the same width the rules
+     under the navigation and above the footer span. The body type is sized
+     so that width still reads: 23px gives ~78 characters a line at the
+     widest step, ~64 at the narrowest. */
+  --column: 100%;
   --portrait: 166px;
   --photo-gap: 24px;
   --gutter: 24px;
@@ -151,7 +159,7 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 19px;
+  font-size: var(--t-body);
   line-height: 1.56;
   text-wrap: pretty;
   background-color: var(--bg);
@@ -200,7 +208,7 @@ strong { font-weight: 600; }
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--t-sm);
   padding: 10px 16px;
   border: 1px solid var(--line);
   z-index: 10;
@@ -224,7 +232,7 @@ strong { font-weight: 600; }
   padding: 28px 0 22px;
   margin-bottom: 34px;
   border-bottom: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: var(--t-sm);
   flex-wrap: wrap;
   align-items: center;
 }
@@ -243,7 +251,7 @@ strong { font-weight: 600; }
   margin-left: auto;
   gap: 7px;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--t-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -284,7 +292,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .section-title {
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: var(--t-h2);
   letter-spacing: -0.022em;
   color: var(--ink);
   margin-bottom: 24px;
@@ -333,14 +341,18 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-weight: 400;
   white-space: nowrap;
 }
-.hero-name { font-size: min(94px, calc(15.3vw - 7.4px)); }
+.hero-name { font-size: min(96px, calc(15.2vw - 7.3px)); }
+/* Past these widths the shell stops growing, so the name is pinned to the
+   width the shell gives it rather than to the viewport. */
+@media (min-width: 820px)  { .hero-name { font-size: 106px; } }
+@media (min-width: 1180px) { .hero-name { font-size: 116px; } }
+
 .hero-section > .section-title {
   font-size: min(54px, calc(8.6vw - 4.4px));
   letter-spacing: -0.02em;
 }
 .hero-role {
-  font-family: var(--sans);
-  font-size: 16px;
+  font-size: var(--t-ui);
   color: var(--muted);
   margin: 0 0 16px;
   line-height: 1.45;
@@ -349,8 +361,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Contact sits on the portrait's baseline rather than floating in the middle
    of an empty column. */
 .hero-email {
-  font-family: var(--sans);
-  font-size: 16px;
+  font-size: var(--t-ui);
   margin: 0 0 2px;
   padding-top: 2px;
 }
@@ -365,14 +376,14 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .hero-body,
 .about-body { max-width: var(--column); }
-.section-intro { max-width: var(--measure); }
+.section-intro { max-width: var(--column); }
 
 .hero-body p,
 .about-body p {
-  margin: 0 0 15px;
+  margin: 0 0 18px;
   color: var(--ink);
-  line-height: 1.6;
-  font-size: 19px;
+  line-height: 1.55;
+  font-size: var(--t-body);
   /* Justified so the rag does not fight the floated portrait. Hyphenation
      is not optional here: without it the short measure beside the photo
      opens loose word spacing. */
@@ -386,8 +397,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: inline-block;
   margin-top: 6px;
   padding: 3px 0;
-  font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--t-ui);
   color: var(--muted);
   text-decoration: none;
 }
@@ -399,8 +409,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   flex-wrap: wrap;
   gap: 2px 20px;
   margin: 13px 0 0;
-  font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--t-ui);
 }
 .social-link {
   color: var(--ink-2);
@@ -416,7 +425,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* ── Contact ──────────────────────────────────────────────────────────── */
 .contact-list {
   margin-top: 22px;
-  font-size: 17.5px;
+  font-size: var(--t-md);
   line-height: 1.85;
   color: var(--ink-2);
 }
@@ -429,13 +438,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   width: 86px;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: var(--t-sm);
 }
 
 /* ── Headings inside pages ────────────────────────────────────────────── */
 .subsection-title {
-  font-family: var(--sans);
-  font-size: 22px;
+  font-size: var(--t-h3);
   font-weight: 600;
   color: var(--ink);
   margin: 48px 0 18px;
@@ -452,7 +460,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   flex-wrap: wrap;
   gap: 8px 20px;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--t-sm);
   margin: 0 0 8px;
   padding: 0 0 20px;
   border-bottom: 1px solid var(--line);
@@ -486,7 +494,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .pub-year {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--t-sm);
   font-weight: 600;
   color: var(--ink);
   padding-top: 4px;
@@ -497,8 +505,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: block;
   color: var(--ink);
   font-weight: 600;
-  font-size: 19px;
-  line-height: 1.38;
+  font-size: var(--t-body);
+  line-height: 1.34;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
   text-decoration-thickness: 1px;
@@ -511,7 +519,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .pub-title.is-plain { text-decoration: none; color: var(--ink); }
 
 .pub-meta {
-  font-size: 17px;
+  font-size: var(--t-md);
   color: var(--ink-2);
   line-height: 1.5;
   margin-bottom: 5px;
@@ -519,18 +527,18 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .pub-venue { font-style: italic; }
 
 .pub-authors {
-  font-size: 16px;
+  font-size: var(--t-md);
   color: var(--muted);
   line-height: 1.55;
 }
 .pub-authors .me { color: var(--ink); font-weight: 600; }
 
-.pub-note { color: var(--muted); font-size: 16px; font-style: italic; }
+.pub-note { color: var(--muted); font-size: var(--t-md); font-style: italic; }
 
 /* A label on the link above, not a control: no box, no border. */
 .pub-tag {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -542,7 +550,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .conf-kind {
   display: inline-block;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: var(--t-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -574,9 +582,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* ── Intro copy ───────────────────────────────────────────────────────── */
 .section-intro {
   color: var(--ink-2);
-  font-size: 19px;
-  margin: 0 0 26px;
-  line-height: 1.6;
+  font-size: var(--t-body);
+  margin: 0 0 28px;
+  line-height: 1.55;
 }
 .section-intro:last-child { margin-bottom: 0; }
 
@@ -586,7 +594,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   padding-top: 28px;
   border-top: 1px solid var(--line);
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: var(--t-sm);
   color: var(--muted);
   line-height: 1.7;
 }
@@ -606,7 +614,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .cite {
   margin-top: 12px;
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: var(--t-sm);
 }
 .cite > summary {
   display: inline-block;
@@ -637,7 +645,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .cite-box code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: var(--t-xs);
   line-height: 1.6;
   color: var(--ink-2);
   white-space: pre;
@@ -647,7 +655,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   top: 8px;
   right: 8px;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: var(--t-xs);
   color: var(--muted);
   padding: 5px 8px;
   text-decoration: underline;
@@ -694,9 +702,15 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .hero-body,
   .about-body { max-width: none; }
 
-  .hero-role { font-size: 15.5px; }
-  .section-title { font-size: 33px; }
-  .subsection-title { font-size: 20px; margin-top: 40px; }
+  /* On a phone the scale steps down a notch, but the page title keeps its
+     distance from the body: at 23px body a 28px title reads as flat. */
+  :root {
+    --t-md:   18px;
+    --t-body: 20px;
+    --t-h3:   25px;
+    --t-h2:   31px;
+  }
+  .subsection-title { margin-top: 40px; }
   .topnav { gap: 18px; }
   .contact-list a {
   display: inline-block;
@@ -708,5 +722,5 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
     gap: 4px;
   }
   .pub-year { padding-top: 0; }
-  .cite-box code { font-size: 12px; }
+  .cite-box code { font-size: var(--t-xs); }
 }
