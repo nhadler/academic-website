@@ -18,23 +18,22 @@
   <meta name="twitter:title" content="Page not found" />
   <meta name="twitter:description" content="That page does not exist on nhadler.com." />
   <meta name="twitter:image" content="https://www.nhadler.com/assets/og-card.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-  <link rel="manifest" href="assets/site.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="theme.js"></script>
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+  <link rel="manifest" href="/assets/site.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="app">
     <nav class="topnav">
-      <a href="index.html" class="nav-link">home</a>
-      <a href="about.html" class="nav-link">about me</a>
-      <a href="publications.html" class="nav-link">publications</a>
+      <a href="/" class="nav-link">home</a>
+      <a href="/about.html" class="nav-link">about me</a>
+      <a href="/publications.html" class="nav-link">publications</a>
       <button class="theme-toggle" type="button" aria-label="Color scheme" title="Change color scheme" onclick="cycleTheme()">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -47,9 +46,9 @@
         <h1 class="section-title">Page not found</h1>
         <p class="section-intro">That page doesn't exist. Here's everything that does.</p>
         <p class="notfound-links">
-          <a href="index.html">Home</a>
-          <a href="about.html">About me</a>
-          <a href="publications.html">Publications</a>
+          <a href="/">home</a>
+          <a href="/about.html">about me</a>
+          <a href="/publications.html">publications</a>
         </p>
       </section>
     </main>
