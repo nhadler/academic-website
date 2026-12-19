@@ -492,6 +492,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   margin-bottom: 5px;
 }
 .pub-title:hover { color: var(--accent); text-decoration-color: var(--accent); }
+/* A talk with no page of its own: a title, not a link. */
+.pub-title.is-plain { text-decoration: none; color: var(--ink); }
 
 .pub-meta {
   font-size: 17px;
