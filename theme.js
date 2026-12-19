@@ -2,8 +2,22 @@
   var KEY = 'theme';
   var media = window.matchMedia('(prefers-color-scheme: dark)');
 
+  var memo = null;
+
+  function read() {
+    try { return localStorage.getItem(KEY); } catch (e) { return memo; }
+  }
+
+  function store(v) {
+    memo = v;
+    try {
+      if (v === null) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, v);
+    } catch (e) { /* storage blocked: the in-memory value still drives this page */ }
+  }
+
   function getMode() {
-    var v = localStorage.getItem(KEY);
+    var v = read();
     return v === 'light' || v === 'dark' || v === 'auto' ? v : 'auto';
   }
 
@@ -48,8 +62,7 @@
 
   window.cycleTheme = function () {
     var next = { auto: 'light', light: 'dark', dark: 'auto' }[getMode()];
-    if (next === 'auto') localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, next);
+    store(next === 'auto' ? null : next);
     apply();
   };
 })();
