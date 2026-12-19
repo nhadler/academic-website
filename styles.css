@@ -310,9 +310,15 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .about-body p {
   margin: 0 0 15px;
   color: var(--ink);
-  text-align: left;
   line-height: 1.6;
   font-size: 19px;
+  /* Justified so the rag does not fight the floated portrait. Hyphenation
+     is not optional here: without it the short measure beside the photo
+     opens loose word spacing. */
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 4 3;
 }
 
 .more-link {
@@ -326,32 +332,26 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .more-link:hover { color: var(--accent); }
 
+/* A byline of text links under the name, not a row of pills. */
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
-  justify-content: flex-start;
+  gap: 2px 20px;
+  margin: 13px 0 26px;
+  font-family: var(--sans);
+  font-size: 15px;
 }
 .social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 13.5px;
   color: var(--ink-2);
   text-decoration: none;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0 3px;
+  transition: color 0.15s, border-color 0.15s;
 }
 .social-link:hover {
   color: var(--accent);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border-bottom-color: var(--accent);
 }
-.social-link svg { flex-shrink: 0; }
 
 /* ── Contact ──────────────────────────────────────────────────────────── */
 .contact-list {
@@ -600,6 +600,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 @media (max-width: 520px) {
   .hero-portrait { width: 132px; margin: 5px 0 10px 20px; }
+  .hero-body p,
+  .about-body p { text-align: left; hyphens: none; }
 }
 
 @media (max-width: 640px) {
