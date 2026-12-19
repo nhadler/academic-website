@@ -90,7 +90,7 @@
   /* The column everything in the hero is set to, the portrait included.
      In px, not em: it is read by elements at five different font sizes. */
   --column: 608px;
-  --portrait: 190px;
+  --portrait: 166px;
   --photo-gap: 24px;
   --gutter: 24px;
 }
@@ -99,10 +99,10 @@
    down the middle of a wide display. The extra width goes to the masthead
    portrait, the publication year column and the figures. */
 @media (min-width: 820px) {
-  :root { --shell: 750px; --portrait: 216px; }
+  :root { --shell: 750px; --portrait: 188px; }
 }
 @media (min-width: 1180px) {
-  :root { --shell: 830px; --gutter: 32px; --portrait: 240px; }
+  :root { --shell: 830px; --gutter: 32px; --portrait: 208px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -671,7 +671,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 @media (max-width: 720px) {
-  :root { --portrait: 176px; --photo-gap: 20px; }
+  :root { --portrait: 154px; --photo-gap: 20px; }
 }
 
 @media (max-width: 819px) {
