@@ -89,32 +89,37 @@
   --shell: 680px;      /* the page shell, which may exceed the measure */
   /* One type scale. Every size on the page is one of these seven steps,
      plus the name, which is sized to the column. */
-  --t-xs:   12px;   /* uppercase labels and tags */
-  --t-sm:   14px;   /* footer, captions, chrome */
-  --t-ui:   17px;   /* navigation and byline links */
-  --t-md:   19px;   /* authors, venues, secondary copy */
-  --t-body: 21px;   /* prose and publication titles */
-  --t-h3:   26px;   /* headings inside a page */
-  --t-h2:   34px;   /* page titles */
+  --t-xs:   11px;   /* uppercase labels and tags */
+  --t-sm:   13px;   /* footer, captions, chrome */
+  --t-ui:   15px;   /* navigation and byline links */
+  --t-md:   16px;   /* authors, venues, secondary copy */
+  --t-body: 18px;   /* prose and publication titles */
+  --t-h3:   23px;   /* headings inside a page */
+  --t-h2:   30px;   /* page titles */
 
   /* Everything is set to the page's own width - the same width the rules
      under the navigation and above the footer span. The body type is sized
      so that width still reads: at 21px the sans sets ~72 characters a line
      at the widest step, ~62 at the narrowest. */
   --column: 100%;
+  /* The rules under the navigation and above the footer span the shell. The
+     prose does not: at 18px a 766px line runs to 77 characters, so the text
+     sits in its own measure and the full width is left to the rules. */
+  --measure: 640px;
   --portrait: 166px;
   --photo-gap: 24px;
   --gutter: 24px;
 }
 
-/* The reading column stays put; the shell grows so the page is not a ribbon
-   down the middle of a wide display. The extra width goes to the masthead
-   portrait, the publication year column and the figures. */
+/* The shell is the measure plus its gutters, so the rules under the
+   navigation and between sections end exactly where the text does. A rule
+   that runs past every piece of content on the page reads as a mistake,
+   not as a device. */
 @media (min-width: 820px) {
-  :root { --shell: 750px; --portrait: 188px; }
+  :root { --shell: 688px; --portrait: 188px; }
 }
 @media (min-width: 1180px) {
-  :root { --shell: 830px; --gutter: 32px; --portrait: 208px; }
+  :root { --shell: 704px; --gutter: 32px; --portrait: 208px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -315,7 +320,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .hero-section::after { content: ""; display: block; clear: both; }
 .subsection-title { clear: both; }
 
-.masthead { max-width: var(--column); margin-bottom: 22px; }
+.masthead { max-width: var(--measure); margin-bottom: 22px; }
 .masthead-id { min-width: 0; }
 .masthead-portrait {
   float: right;
@@ -334,10 +339,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.9); }
 }
 
-/* Sized to the width it has rather than to a breakpoint: the name runs the
-   column's width on one line at every viewport and is never broken in half. */
-.hero-name,
-.hero-section > .section-title {
+/* The name alone gets this treatment. Every page title - About and
+   Publications both - is --t-h2: a heading that changes size from page to
+   page reads as two different designs. */
+.hero-name {
   font-family: var(--display);
   max-width: var(--column);
   line-height: 1.04;
@@ -351,19 +356,13 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
    text beneath it. Pulled back by the measured amount - ink to ink, the two
    now agree to within half a pixel from 320px up. */
 .hero-name {
-  font-size: min(90px, calc(14.55vw - 8.2px));
+  font-size: min(78px, calc(14.55vw - 8.2px));
   margin-left: -0.073em;
 }
-/* Past these widths the shell stops growing, so the name is pinned to the
-   width the shell gives it rather than to the viewport. Bricolage sets wider
-   than the face this replaced, so every step comes down about six points. */
-@media (min-width: 820px)  { .hero-name { font-size: 100px; } }
-@media (min-width: 1180px) { .hero-name { font-size: 110px; } }
-
-.hero-section > .section-title {
-  font-size: min(54px, calc(8.6vw - 4.4px));
-  letter-spacing: -0.02em;
-}
+/* Past this width the shell stops growing, so the name is pinned rather than
+   left to the viewport. It no longer fills the column: it sits inside the
+   measure the prose uses, which keeps the block reading as one object. */
+@media (min-width: 1180px) { .hero-name { font-size: 86px; } }
 .hero-role {
   font-family: var(--text);
   font-size: var(--t-ui);
@@ -390,8 +389,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .hero-email + .social-links { margin-top: 9px; }
 
 .hero-body,
-.about-body { max-width: var(--column); }
-.section-intro { max-width: var(--column); }
+.about-body { max-width: var(--measure); }
+.section-intro { max-width: var(--measure); }
 
 .hero-body p,
 .about-body p {
@@ -504,7 +503,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .pub-item, .conf-item {
   display: grid;
+  /* The year and the citation together occupy the measure, so every row
+     ends where the prose above it ends. */
   grid-template-columns: 64px minmax(0, 1fr);
+  max-width: var(--measure);
   gap: 0 20px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
@@ -526,6 +528,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-weight: 600;
   font-size: var(--t-body);
   line-height: 1.34;
+  /* A one-word title ("Libra-ML") is a 23px block link without this. */
+  min-height: 24px;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
   text-decoration-thickness: 1px;
@@ -549,6 +553,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-size: var(--t-md);
   color: var(--muted);
   line-height: 1.55;
+  /* Shorter than the prose measure on purpose. An author list is mostly
+     initials and punctuation, so 640px of it runs to ~96 characters a line
+     where prose runs to 63; it is scanned, but not at that length. */
+  max-width: 520px;
 }
 .pub-authors .me { color: var(--ink); font-weight: 600; }
 
@@ -676,7 +684,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-family: var(--text);
   font-size: var(--t-xs);
   color: var(--muted);
+  /* WCAG 2.5.8: a control that is not inside a sentence needs 24px of
+     height to hit, which 11px type and 5px of padding does not reach. */
   padding: 5px 8px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
   text-underline-offset: 3px;
@@ -712,12 +725,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .about-body { max-width: none; }
 
   /* On a phone the scale steps down a notch, but the page title keeps its
-     distance from the body: at 19px body a 24px title reads as flat. */
+     distance from the body: at 17px body a 26px title reads as flat. */
   :root {
-    --t-md:   17px;
-    --t-body: 19px;
-    --t-h3:   24px;
-    --t-h2:   30px;
+    --t-md:   15px;
+    --t-body: 17px;
+    --t-h3:   21px;
+    --t-h2:   28px;
   }
   .subsection-title { margin-top: 40px; }
   .topnav { gap: 18px; }
