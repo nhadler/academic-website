@@ -84,7 +84,12 @@
   --max-w: 680px;      /* the reading column, and the shell on small screens */
   --shell: 680px;      /* the page shell, which may exceed the measure */
   --measure: 30.5em;   /* ~68 rendered characters of Newsreader at 19px */
-  --portrait: 168px;
+  /* The column the portrait is set into. Wider than the measure because the
+     photo eats part of it: the lines that run full width under the photo land
+     at ~75 characters, the lines beside it at ~47. */
+  --column: 32em;
+  --portrait: 190px;
+  --photo-gap: 24px;
   --gutter: 24px;
 }
 
@@ -92,10 +97,10 @@
    down the middle of a wide display. The extra width goes to the masthead
    portrait, the publication year column and the figures. */
 @media (min-width: 820px) {
-  :root { --shell: 750px; --portrait: 184px; }
+  :root { --shell: 750px; --portrait: 216px; }
 }
 @media (min-width: 1180px) {
-  :root { --shell: 830px; --gutter: 32px; --portrait: 204px; }
+  :root { --shell: 830px; --gutter: 32px; --portrait: 240px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -287,22 +292,21 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 /* ── Masthead ─────────────────────────────────────────────────────────── */
-/* Name and portrait share the top line on both pages. The portrait is floated
-   rather than set in a grid cell, so the column beside it is one continuous
-   run of content: no band of white opens under the links when the photo is
-   the taller of the two. The reading column is capped to the width left of
-   the portrait, so every line is the same length and none steps where the
-   float ends. */
+/* The portrait is set into the text column rather than parked beside it: its
+   right edge is the column's right edge, the name and contact fill the space
+   to its left, and the prose carries on around it and closes underneath. The
+   column is one object, so the photo belongs to the page instead of sitting
+   next to it. */
 .hero-section { padding-top: 30px; }
 .hero-section::after { content: ""; display: block; clear: both; }
 .subsection-title { clear: both; }
 
-.masthead { margin-bottom: 26px; }
+.masthead { max-width: var(--column); margin-bottom: 22px; }
 .masthead-id { min-width: 0; }
 .masthead-portrait {
   float: right;
   width: var(--portrait);
-  margin: 2px 0 16px 32px;
+  margin: 6px 0 14px var(--photo-gap);
   shape-outside: inset(0);
 }
 .masthead-portrait img {
@@ -330,6 +334,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   color: var(--muted);
   margin: 0 0 16px;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 /* Contact sits on the portrait's baseline rather than floating in the middle
    of an empty column. */
@@ -349,7 +354,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .hero-email + .social-links { margin-top: 9px; }
 
 .hero-body,
-.about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 32px)); }
+.about-body { max-width: var(--column); }
 .section-intro { max-width: var(--measure); }
 
 .hero-body p,
@@ -364,7 +369,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 4 3;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .more-link {
@@ -656,11 +661,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 @media (max-width: 720px) {
-  :root { --portrait: 152px; }
+  :root { --portrait: 176px; --photo-gap: 20px; }
   .hero-name { font-size: 50px; }
-  .masthead-portrait { margin-left: 26px; }
-  .hero-body,
-  .about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 26px)); }
 }
 
 @media (max-width: 819px) {
@@ -673,7 +675,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 @media (max-width: 620px) {
   /* The column beside the portrait no longer earns its keep: the portrait
      leads, then the name. */
-  .masthead { margin-bottom: 22px; }
+  .masthead { max-width: none; margin-bottom: 22px; }
   .masthead-portrait {
     float: none;
     shape-outside: none;
