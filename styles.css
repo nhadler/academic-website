@@ -84,7 +84,7 @@
   --max-w: 680px;      /* the reading column, and the shell on small screens */
   --shell: 680px;      /* the page shell, which may exceed the measure */
   --measure: 30.5em;   /* ~68 rendered characters of Newsreader at 19px */
-  --portrait: 152px;
+  --portrait: 168px;
   --gutter: 24px;
 }
 
@@ -92,10 +92,10 @@
    down the middle of a wide display. The extra width goes to the masthead
    portrait, the publication year column and the figures. */
 @media (min-width: 820px) {
-  :root { --shell: 750px; --portrait: 164px; }
+  :root { --shell: 750px; --portrait: 184px; }
 }
 @media (min-width: 1180px) {
-  :root { --shell: 830px; --gutter: 32px; --portrait: 180px; }
+  :root { --shell: 830px; --gutter: 32px; --portrait: 204px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -302,14 +302,13 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .masthead-portrait {
   float: right;
   width: var(--portrait);
-  margin: 7px 0 16px 32px;
+  margin: 2px 0 16px 32px;
   shape-outside: inset(0);
 }
 .masthead-portrait img {
   width: 100%;
   height: auto;
   display: block;
-  border: 1px solid var(--line);
   border-radius: 2px;
 }
 [data-theme="dark"] .masthead-portrait img { filter: brightness(0.9); }
@@ -351,8 +350,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .hero-body,
 .about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 32px)); }
-.section-intro,
-.proj-purpose { max-width: var(--measure); }
+.section-intro { max-width: var(--measure); }
 
 .hero-body p,
 .about-body p {
@@ -391,15 +389,14 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .social-link {
   color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-2) 28%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   padding: 4px 0 3px;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
-.social-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
+.social-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ── Contact ──────────────────────────────────────────────────────────── */
 .contact-list {
@@ -457,7 +454,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .jump-nav .n { color: var(--muted); }
 
 /* ── Publications ─────────────────────────────────────────────────────── */
-.pub-list, .conf-list, .proj-list {
+.pub-list, .conf-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -541,9 +538,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .pub-toc {
   margin: 26px 0 4px;
   background: var(--plate);
-  border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 16px;
+  padding: 10px 0;
   max-width: 520px;
 }
 .pub-toc img {
@@ -552,52 +548,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: block;
 }
 [data-theme="dark"] .pub-toc img { filter: brightness(0.92); }
-[data-theme="dark"] .pub-toc { background: #f2f0ec; border-color: #3a3a3a; }
+[data-theme="dark"] .pub-toc { background: #f2f0ec; padding: 14px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pub-toc img { filter: brightness(0.92); }
-  :root:not([data-theme="light"]) .pub-toc { background: #f2f0ec; border-color: #3a3a3a; }
-}
-
-/* ── Projects ─────────────────────────────────────────────────────────── */
-.proj-list {
-  display: grid;
-  gap: 16px;
-  margin-top: 4px;
-}
-.proj-item {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 20px 22px;
-}
-.proj-name {
-  font-family: var(--sans);
-  font-size: 18.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  margin: 0 0 6px;
-}
-.proj-name a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  display: inline-block;
-  padding: 2px 0;
-}
-.proj-name a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.proj-purpose {
-  margin: 0 0 12px;
-  font-size: 18px;
-  line-height: 1.52;
-  color: var(--ink-2);
-}
-.proj-tags {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
+  :root:not([data-theme="light"]) .pub-toc { background: #f2f0ec; padding: 14px; }
 }
 
 /* ── Intro copy ───────────────────────────────────────────────────────── */
@@ -643,19 +597,20 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   cursor: pointer;
   padding: 3px 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
-  transition: color 0.15s, border-color 0.15s;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 .cite > summary::-webkit-details-marker { display: none; }
-.cite > summary:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.cite > summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .cite[open] > summary { color: var(--ink-2); }
 
 .cite-box {
   position: relative;
   margin-top: 10px;
-  border: 1px solid var(--line);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .cite-box pre {
   margin: 0;
@@ -677,14 +632,14 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 5px 10px;
-  transition: color 0.15s, border-color 0.15s;
+  padding: 5px 8px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
-.cite-copy:hover { color: var(--accent); border-color: var(--accent); }
-.cite-copy.is-done { color: var(--accent); border-color: var(--accent); }
+.cite-copy:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.cite-copy.is-done { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────── */
 /* Wide: the year moves into a true outer column and the figures grow, so the
@@ -699,27 +654,32 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 @media (max-width: 720px) {
-  :root { --portrait: 140px; }
+  :root { --portrait: 152px; }
   .hero-name { font-size: 50px; }
   .masthead-portrait { margin-left: 26px; }
   .hero-body,
   .about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 26px)); }
 }
 
+@media (max-width: 819px) {
+  /* Below this the column beside the portrait is too narrow to justify
+     without visible rivers. */
+  .hero-body p,
+  .about-body p { text-align: left; hyphens: none; }
+}
+
 @media (max-width: 620px) {
-  /* The two columns no longer earn their keep: the portrait leads, then the
-     name. Below this the measure is also too short to justify cleanly. */
+  /* The column beside the portrait no longer earns its keep: the portrait
+     leads, then the name. */
   .masthead { margin-bottom: 22px; }
   .masthead-portrait {
     float: none;
     shape-outside: none;
-    width: 132px;
+    width: 148px;
     margin: 0 0 18px;
   }
   .hero-body,
   .about-body { max-width: none; }
-  .hero-body p,
-  .about-body p { text-align: left; hyphens: none; }
   .hero-name { font-size: 45px; }
   .hero-role { font-size: 15.5px; }
   .section-title { font-size: 33px; }
