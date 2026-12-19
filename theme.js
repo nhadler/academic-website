@@ -31,11 +31,17 @@
     dark: 'Color scheme: dark. Activate to follow your system.'
   };
 
+  /* The icon alone cannot distinguish three states, so the current one is
+     named in text beside it as well. */
+  var WORDS = { auto: 'auto', light: 'light', dark: 'dark' };
+
   function label(mode) {
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
     btn.setAttribute('aria-label', LABELS[mode]);
     btn.setAttribute('title', LABELS[mode]);
+    var word = btn.querySelector('.theme-word');
+    if (word) word.textContent = WORDS[mode];
   }
 
   function apply() {

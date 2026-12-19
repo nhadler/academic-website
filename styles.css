@@ -81,8 +81,21 @@
   --serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
   --sans: "Archivo", "Archivo Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --max-w: 680px;
+  --max-w: 680px;      /* the reading column, and the shell on small screens */
+  --shell: 680px;      /* the page shell, which may exceed the measure */
+  --measure: 30.5em;   /* ~68 rendered characters of Newsreader at 19px */
+  --portrait: 152px;
   --gutter: 24px;
+}
+
+/* The reading column stays put; the shell grows so the page is not a ribbon
+   down the middle of a wide display. The extra width goes to the masthead
+   portrait, the publication year column and the figures. */
+@media (min-width: 820px) {
+  :root { --shell: 750px; --portrait: 164px; }
+}
+@media (min-width: 1180px) {
+  :root { --shell: 830px; --gutter: 32px; --portrait: 180px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -192,7 +205,7 @@ strong { font-weight: 600; }
 
 /* ── Layout ───────────────────────────────────────────────────────────── */
 .app {
-  max-width: var(--max-w);
+  max-width: var(--shell);
   margin: 0 auto;
   padding: 0 var(--gutter) 80px;
 }
@@ -221,6 +234,9 @@ strong { font-weight: 600; }
 
 .theme-toggle {
   margin-left: auto;
+  gap: 7px;
+  font-family: var(--sans);
+  font-size: 13px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,6 +247,7 @@ strong { font-weight: 600; }
   border-radius: 4px;
 }
 .theme-toggle:hover { color: var(--ink); }
+.theme-word:empty { display: none; }
 .theme-toggle svg { width: 18px; height: 18px; display: block; }
 .theme-toggle .icon-sun,
 .theme-toggle .icon-moon,
@@ -269,25 +286,35 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   text-wrap: balance;
 }
 
-/* ── Home hero ────────────────────────────────────────────────────────── */
+/* ── Masthead ─────────────────────────────────────────────────────────── */
+/* Name and portrait share the top line on both pages. The portrait is floated
+   rather than set in a grid cell, so the column beside it is one continuous
+   run of content: no band of white opens under the links when the photo is
+   the taller of the two. The reading column is capped to the width left of
+   the portrait, so every line is the same length and none steps where the
+   float ends. */
 .hero-section { padding-top: 30px; }
 .hero-section::after { content: ""; display: block; clear: both; }
-.hero-portrait {
+.subsection-title { clear: both; }
+
+.masthead { margin-bottom: 26px; }
+.masthead-id { min-width: 0; }
+.masthead-portrait {
   float: right;
-  width: 168px;
-  margin: 7px 0 14px 30px;
+  width: var(--portrait);
+  margin: 7px 0 16px 32px;
   shape-outside: inset(0);
 }
-.hero-portrait img {
+.masthead-portrait img {
   width: 100%;
   height: auto;
   display: block;
   border: 1px solid var(--line);
   border-radius: 2px;
 }
-[data-theme="dark"] .hero-portrait img { filter: brightness(0.9); }
+[data-theme="dark"] .masthead-portrait img { filter: brightness(0.9); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-portrait img { filter: brightness(0.9); }
+  :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.9); }
 }
 
 .hero-name {
@@ -305,9 +332,27 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   margin: 0 0 16px;
   line-height: 1.45;
 }
-.hero-role + .social-links {
-  margin-top: 0;
+/* Contact sits on the portrait's baseline rather than floating in the middle
+   of an empty column. */
+.hero-email {
+  font-family: var(--sans);
+  font-size: 16px;
+  margin: 0 0 2px;
+  padding-top: 2px;
 }
+.hero-email a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--ink-2);
+  text-decoration-color: color-mix(in srgb, var(--ink-2) 35%, transparent);
+}
+.hero-email a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.hero-email + .social-links { margin-top: 9px; }
+
+.hero-body,
+.about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 32px)); }
+.section-intro,
+.proj-purpose { max-width: var(--measure); }
 
 .hero-body p,
 .about-body p {
@@ -340,7 +385,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: flex;
   flex-wrap: wrap;
   gap: 2px 20px;
-  margin: 13px 0 26px;
+  margin: 13px 0 0;
   font-family: var(--sans);
   font-size: 15px;
 }
@@ -358,10 +403,14 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 /* ── Contact ──────────────────────────────────────────────────────────── */
 .contact-list {
-  margin-top: 24px;
-  font-size: 18px;
-  line-height: 1.95;
+  margin-top: 22px;
+  font-size: 17.5px;
+  line-height: 1.85;
   color: var(--ink-2);
+}
+.contact-list a {
+  display: inline-block;
+  padding: 3px 0;
 }
 .contact-list .k {
   display: inline-block;
@@ -416,7 +465,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .pub-item, .conf-item {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 0 20px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
@@ -464,19 +513,16 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 .pub-note { color: var(--muted); font-size: 16px; font-style: italic; }
 
+/* A label on the link above, not a control: no box, no border. */
 .pub-tag {
-  display: inline-block;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 1px 6px;
-  vertical-align: 1.5px;
-  margin-left: 4px;
+  vertical-align: 1px;
+  margin-left: 3px;
 }
 
 .conf-kind {
@@ -493,12 +539,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Figures sit on a light plate in both themes so journal art never
    punches a white hole in the dark page. */
 .pub-toc {
-  margin: 16px 0 2px;
+  margin: 26px 0 4px;
   background: var(--plate);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 16px;
-  max-width: 500px;
+  max-width: 520px;
 }
 .pub-toc img {
   width: 100%;
@@ -547,18 +593,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   color: var(--ink-2);
 }
 .proj-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   margin: 0;
-}
-.proj-tags span {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 2px 7px;
+  line-height: 1.5;
 }
 
 /* ── Intro copy ───────────────────────────────────────────────────────── */
@@ -592,50 +631,109 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .footer-updated { margin-top: 2px; }
 
-/* ── Not found ────────────────────────────────────────────────────────── */
-.notfound-links {
+/* ── Cite ─────────────────────────────────────────────────────────────── */
+.cite {
+  margin-top: 12px;
   font-family: var(--sans);
-  font-size: 16px;
-  margin-top: 8px;
+  font-size: 13.5px;
 }
-.notfound-links a {
-  margin-right: 18px;
+.cite > summary {
   display: inline-block;
+  color: var(--muted);
+  cursor: pointer;
   padding: 3px 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.15s, border-color 0.15s;
 }
+.cite > summary::-webkit-details-marker { display: none; }
+.cite > summary:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.cite[open] > summary { color: var(--ink-2); }
+
+.cite-box {
+  position: relative;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.cite-box pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cite-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  white-space: pre;
+}
+.cite-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 10px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.cite-copy:hover { color: var(--accent); border-color: var(--accent); }
+.cite-copy.is-done { color: var(--accent); border-color: var(--accent); }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────── */
-@media (max-width: 760px) {
-  .hero-name { font-size: 60px; }
+/* Wide: the year moves into a true outer column and the figures grow, so the
+   shell's extra width carries content instead of air. */
+@media (min-width: 1180px) {
+  .pub-item, .conf-item { grid-template-columns: 92px minmax(0, 1fr); gap: 0 28px; }
+  .pub-toc { max-width: 560px; }
 }
 
-@media (max-width: 640px) {
-  /* Below this the measure is too short to justify without visible rivers. */
-  .hero-body p,
-  .about-body p { text-align: left; hyphens: none; }
+@media (max-width: 819px) {
+  .hero-name { font-size: 58px; }
 }
 
-@media (max-width: 600px) {
-  .hero-section { display: flex; flex-direction: column; }
-  .hero-portrait {
+@media (max-width: 720px) {
+  :root { --portrait: 140px; }
+  .hero-name { font-size: 50px; }
+  .masthead-portrait { margin-left: 26px; }
+  .hero-body,
+  .about-body { max-width: min(var(--measure), calc(100% - var(--portrait) - 26px)); }
+}
+
+@media (max-width: 620px) {
+  /* The two columns no longer earn their keep: the portrait leads, then the
+     name. Below this the measure is also too short to justify cleanly. */
+  .masthead { margin-bottom: 22px; }
+  .masthead-portrait {
     float: none;
     shape-outside: none;
-    order: -1;
-    width: 118px;
+    width: 132px;
     margin: 0 0 18px;
   }
-}
-
-@media (max-width: 640px) {
+  .hero-body,
+  .about-body { max-width: none; }
+  .hero-body p,
+  .about-body p { text-align: left; hyphens: none; }
   .hero-name { font-size: 45px; }
-  .hero-role { font-size: 15.5px; margin-bottom: 20px; }
+  .hero-role { font-size: 15.5px; }
   .section-title { font-size: 33px; }
   .subsection-title { font-size: 20px; margin-top: 40px; }
   .topnav { gap: 18px; }
-  .contact-list .k { width: 72px; }
+  .contact-list a {
+  display: inline-block;
+  padding: 3px 0;
+}
+.contact-list .k { width: 72px; }
   .pub-item, .conf-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
   .pub-year { padding-top: 0; }
+  .cite-box code { font-size: 12px; }
 }

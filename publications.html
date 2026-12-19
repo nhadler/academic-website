@@ -18,27 +18,29 @@
   <meta name="twitter:title" content="Publications — Nicholas Hadler" />
   <meta name="twitter:description" content="Peer-reviewed articles, preprints, software and conference abstracts by Nicholas Hadler, on machine learning for transition-metal catalysis." />
   <meta name="twitter:image" content="https://www.nhadler.com/assets/og-card.png" />
-  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-  <link rel="manifest" href="assets/site.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="theme.js"></script>
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+  <link rel="manifest" href="/assets/site.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme.js"></script>
+  <script src="/cite.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="app">
     <nav class="topnav" aria-label="Main">
-      <a href="index.html" class="nav-link">home</a>
-      <a href="about.html" class="nav-link">about me</a>
-      <a href="publications.html" class="nav-link is-active" aria-current="page">publications</a>
+      <a href="/" class="nav-link">home</a>
+      <a href="/about.html" class="nav-link">about me</a>
+      <a href="/publications.html" class="nav-link is-active" aria-current="page">publications</a>
       <button class="theme-toggle" type="button" aria-label="Color scheme" title="Change color scheme" onclick="cycleTheme()">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="theme-word" aria-hidden="true"></span>
       </button>
     </nav>
 
@@ -57,55 +59,148 @@
           <li class="pub-item">
             <span class="pub-year">2026</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.1021/jacs.6c11602" target="_blank" rel="noreferrer">3D, Structure-Based, Deep Learning Approach to Predict the Regioselectivity of Olefin Hydroformylations</a>
+              <a class="pub-title" href="https://doi.org/10.1021/jacs.6c11602" rel="noreferrer">3D, Structure-Based, Deep Learning Approach to Predict the Regioselectivity of Olefin Hydroformylations</a>
               <div class="pub-meta"><span class="pub-venue">JACS</span> 148 (34), 37167&ndash;37179. <span class="pub-tag">DOI</span></div>
               <div class="pub-authors"><span class="me">Hadler, N.</span>; Rinehart, N. I.; Elkin, M.; Nicolai, J.; Gheibi, G.; Chen, J.; Avaylon, M.; Maciejewski, R.; Weber, G. H.; Mahoney, M. W.; Perciano, T.; Hartwig, J. F.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@article{hadler2026hydroformylation,
+  author  = {Hadler, N. and Rinehart, N. I. and Elkin, M. and Nicolai, J. and
+             Gheibi, G. and Chen, J. and Avaylon, M. and Maciejewski, R. and
+             Weber, G. H. and Mahoney, M. W. and Perciano, T. and Hartwig, J. F.},
+  title   = {{3D, Structure-Based, Deep Learning Approach to Predict the
+             Regioselectivity of Olefin Hydroformylations}},
+  journal = {Journal of the American Chemical Society},
+  year    = {2026},
+  volume  = {148},
+  number  = {34},
+  pages   = {37167--37179},
+  doi     = {10.1021/jacs.6c11602}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/libraml-1000.webp" srcset="images/libraml-500.webp 500w, images/libraml-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="538" alt="Rhodium catalytic cycle feeding generated ligand conformers into a 3D graph neural network that outputs a predicted linear-to-branched ratio." loading="lazy" decoding="async" />
+              <img src="/images/libraml-1000.webp" srcset="/images/libraml-500.webp 500w, /images/libraml-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="538" alt="Rhodium catalytic cycle feeding generated ligand conformers into a 3D graph neural network that outputs a predicted linear-to-branched ratio." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
           <li class="pub-item">
             <span class="pub-year">2026</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://arxiv.org/abs/2607.21941" target="_blank" rel="noreferrer">LatentFlow: Visual Analytics for Latent Space Analysis in Molecular Graph Neural Networks</a>
+              <a class="pub-title" href="https://arxiv.org/abs/2607.21941" rel="noreferrer">LatentFlow: Visual Analytics for Latent Space Analysis in Molecular Graph Neural Networks</a>
               <div class="pub-meta"><span class="pub-venue">IEEE VIS</span> (accepted). <span class="pub-tag">arXiv</span> <span class="pub-note">Manuscript: arXiv:2607.21941 (v1).</span></div>
               <div class="pub-authors">Liu, S.; Chen, J.; <span class="me">Hadler, N.</span>; Hnatyshyn, R.; Mahoney, M. W.; Perciano, T.; Hartwig, J. F.; Weber, G. H.; Maciejewski, R.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@misc{liu2026latentflow,
+  author        = {Liu, S. and Chen, J. and Hadler, N. and Hnatyshyn, R. and
+                   Mahoney, M. W. and Perciano, T. and Hartwig, J. F. and
+                   Weber, G. H. and Maciejewski, R.},
+  title         = {{LatentFlow: Visual Analytics for Latent Space Analysis in
+                   Molecular Graph Neural Networks}},
+  year          = {2026},
+  eprint        = {2607.21941},
+  archivePrefix = {arXiv},
+  note          = {Accepted at IEEE VIS 2026}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/latentflow-1000.webp" srcset="images/latentflow-500.webp 500w, images/latentflow-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="523" alt="Linked views of a molecular graph neural network latent space, with projection, cluster and structure panels side by side." loading="lazy" decoding="async" />
+              <img src="/images/latentflow-1000.webp" srcset="/images/latentflow-500.webp 500w, /images/latentflow-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="523" alt="Linked views of a molecular graph neural network latent space, with projection, cluster and structure panels side by side." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
           <li class="pub-item">
             <span class="pub-year">2026</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.1021/jacs.6c07313" target="_blank" rel="noreferrer">Predicting Enantioselectivity of Ruthenium-Catalyzed Ketone Hydrogenation with 3D Structure-Based Deep Learning</a>
+              <a class="pub-title" href="https://doi.org/10.1021/jacs.6c07313" rel="noreferrer">Predicting Enantioselectivity of Ruthenium-Catalyzed Ketone Hydrogenation with 3D Structure-Based Deep Learning</a>
               <div class="pub-meta"><span class="pub-venue">JACS</span> 148 (30), 31627&ndash;31633. <span class="pub-tag">DOI</span></div>
               <div class="pub-authors"><span class="me">Hadler, N.</span>; Ramirez, E.; Avaylon, M.; Elkin, M.; Rinehart, N. I.; Mahoney, M. W.; Weber, G. H.; Hoche, J.; Brandenburg, J. G.; Perciano, T.; Hartwig, J. F.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@article{hadler2026hydrogenation,
+  author  = {Hadler, N. and Ramirez, E. and Avaylon, M. and Elkin, M. and
+             Rinehart, N. I. and Mahoney, M. W. and Weber, G. H. and Hoche, J. and
+             Brandenburg, J. G. and Perciano, T. and Hartwig, J. F.},
+  title   = {{Predicting Enantioselectivity of Ruthenium-Catalyzed Ketone
+             Hydrogenation with 3D Structure-Based Deep Learning}},
+  journal = {Journal of the American Chemical Society},
+  year    = {2026},
+  volume  = {148},
+  number  = {30},
+  pages   = {31627--31633},
+  doi     = {10.1021/jacs.6c07313}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/noyori-1000.webp" srcset="images/noyori-500.webp 500w, images/noyori-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="541" alt="Ruthenium ketone hydrogenation scheme beside the 3D structure-based model used to predict enantiomeric excess." loading="lazy" decoding="async" />
+              <img src="/images/noyori-1000.webp" srcset="/images/noyori-500.webp 500w, /images/noyori-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="541" alt="Ruthenium ketone hydrogenation scheme beside the 3D structure-based model used to predict enantiomeric excess." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
           <li class="pub-item">
             <span class="pub-year">2025</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.1021/jacs.5c07790" target="_blank" rel="noreferrer">Unleashing the Power of Potassium 2-Ethylhexanoate as a Mild and Soluble Base for Pd-Catalyzed C&ndash;N Cross-Coupling</a>
+              <a class="pub-title" href="https://doi.org/10.1021/jacs.5c07790" rel="noreferrer">Unleashing the Power of Potassium 2-Ethylhexanoate as a Mild and Soluble Base for Pd-Catalyzed C&ndash;N Cross-Coupling</a>
               <div class="pub-meta"><span class="pub-venue">JACS</span> 147 (50), 45871&ndash;45883. <span class="pub-tag">DOI</span> <span class="pub-note">(*equal contribution)</span></div>
               <div class="pub-authors">Lambert, W. D.*; Felten, S.*; <span class="me">Hadler, N.</span>; Rinehart, N. I.; Swiatowiec, R.; Storer, G. E.; Henle, J.; Servos, M. A.; Yang, C.; Bay, A. V.; Eyimegwu, P. N.; Shekhar, S.; Hartwig, J.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@article{lambert2025ethylhexanoate,
+  author  = {Lambert, W. D. and Felten, S. and Hadler, N. and Rinehart, N. I. and
+             Swiatowiec, R. and Storer, G. E. and Henle, J. and Servos, M. A. and
+             Yang, C. and Bay, A. V. and Eyimegwu, P. N. and Shekhar, S. and
+             Hartwig, J.},
+  title   = {{Unleashing the Power of Potassium 2-Ethylhexanoate as a Mild and
+             Soluble Base for Pd-Catalyzed C--N Cross-Coupling}},
+  journal = {Journal of the American Chemical Society},
+  year    = {2025},
+  volume  = {147},
+  number  = {50},
+  pages   = {45871--45883},
+  doi     = {10.1021/jacs.5c07790}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/soluble_base-1000.webp" srcset="images/soluble_base-500.webp 500w, images/soluble_base-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="436" alt="Palladium-catalyzed C–N cross-coupling scheme showing potassium 2-ethylhexanoate used as a soluble base." loading="lazy" decoding="async" />
+              <img src="/images/soluble_base-1000.webp" srcset="/images/soluble_base-500.webp 500w, /images/soluble_base-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="436" alt="Palladium-catalyzed C–N cross-coupling scheme showing potassium 2-ethylhexanoate used as a soluble base." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
           <li class="pub-item">
             <span class="pub-year">2021</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.1021/jacs.1c01811" target="_blank" rel="noreferrer">Alkyne Trifunctionalization via Divergent Gold Catalysis: Combining &pi;-Acid Activation, Vinyl-Gold Addition, and Redox Catalysis</a>
+              <a class="pub-title" href="https://doi.org/10.1021/jacs.1c01811" rel="noreferrer">Alkyne Trifunctionalization via Divergent Gold Catalysis: Combining &pi;-Acid Activation, Vinyl-Gold Addition, and Redox Catalysis</a>
               <div class="pub-meta"><span class="pub-venue">JACS</span> 143 (10), 4074&ndash;4082. <span class="pub-tag">DOI</span></div>
               <div class="pub-authors">Yuan, T.; Tang, Q.; Shan, C.; Ye, X.; Wang, J.; Zhao, P.; Wojtas, L.; <span class="me">Hadler, N.</span>; Chen, H.; Shi, X.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@article{yuan2021alkyne,
+  author  = {Yuan, T. and Tang, Q. and Shan, C. and Ye, X. and Wang, J. and
+             Zhao, P. and Wojtas, L. and Hadler, N. and Chen, H. and Shi, X.},
+  title   = {{Alkyne Trifunctionalization via Divergent Gold Catalysis: Combining
+             $\pi$-Acid Activation, Vinyl-Gold Addition, and Redox Catalysis}},
+  journal = {Journal of the American Chemical Society},
+  year    = {2021},
+  volume  = {143},
+  number  = {10},
+  pages   = {4074--4082},
+  doi     = {10.1021/jacs.1c01811}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/gold-1000.webp" srcset="images/gold-500.webp 500w, images/gold-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="374" alt="Gold-catalyzed alkyne trifunctionalization forming C–C, C–O and C–N bonds in one sequence." loading="lazy" decoding="async" />
+              <img src="/images/gold-1000.webp" srcset="/images/gold-500.webp 500w, /images/gold-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="374" alt="Gold-catalyzed alkyne trifunctionalization forming C–C, C–O and C–N bonds in one sequence." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
@@ -116,11 +211,27 @@
           <li class="pub-item">
             <span class="pub-year">2026</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://arxiv.org/abs/2602.07135" target="_blank" rel="noreferrer">Landscaper: Understanding Loss Landscapes Through Multi-Dimensional Topological Analysis</a>
+              <a class="pub-title" href="https://arxiv.org/abs/2602.07135" rel="noreferrer">Landscaper: Understanding Loss Landscapes Through Multi-Dimensional Topological Analysis</a>
               <div class="pub-meta">arXiv:2602.07135 (v3). <span class="pub-tag">arXiv</span> <span class="pub-note">(*equal contribution)</span></div>
               <div class="pub-authors">Chen, J.*; <span class="me">Hadler, N.*</span>; Xie, T.; Hnatyshyn, R.; Geniesse, C.; Yang, Y.; Mahoney, M. W.; Perciano, T.; Hartwig, J. F.; Maciejewski, R.; Weber, G. H.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@misc{chen2026landscaper,
+  author        = {Chen, J. and Hadler, N. and Xie, T. and Hnatyshyn, R. and
+                   Geniesse, C. and Yang, Y. and Mahoney, M. W. and Perciano, T. and
+                   Hartwig, J. F. and Maciejewski, R. and Weber, G. H.},
+  title         = {{Landscaper: Understanding Loss Landscapes Through
+                   Multi-Dimensional Topological Analysis}},
+  year          = {2026},
+  eprint        = {2602.07135},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </details>
             <figure class="pub-toc">
-              <img src="images/landscaper-1000.webp" srcset="images/landscaper-500.webp 500w, images/landscaper-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="356" alt="Multi-panel topological analysis of a deep learning loss landscape, from sampled surface to merge tree." loading="lazy" decoding="async" />
+              <img src="/images/landscaper-1000.webp" srcset="/images/landscaper-500.webp 500w, /images/landscaper-1000.webp 1000w" sizes="(max-width: 560px) 100vw, 468px" width="1000" height="356" alt="Multi-panel topological analysis of a deep learning loss landscape, from sampled surface to merge tree." loading="lazy" decoding="async" />
             </figure>
             </div>
           </li>
@@ -131,9 +242,22 @@
           <li class="conf-item">
             <span class="pub-year">2025</span>
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.5281/zenodo.15874987" target="_blank" rel="noreferrer">Landscaper v1</a>
-              <div class="pub-meta">Software release. <span class="pub-tag">DOI</span> <a href="https://github.com/Vis4SciML/Landscaper" target="_blank" rel="noreferrer">Code</a> &middot; <a href="https://www.osti.gov/doecode/biblio/160844" target="_blank" rel="noreferrer">DOE CODE record</a></div>
+              <a class="pub-title" href="https://doi.org/10.5281/zenodo.15874987" rel="noreferrer">Landscaper v1</a>
+              <div class="pub-meta">Software release. <span class="pub-tag">DOI</span> <a href="https://github.com/Vis4SciML/Landscaper" rel="noreferrer">Code</a> &middot; <a href="https://www.osti.gov/doecode/biblio/160844" rel="noreferrer">DOE CODE record</a></div>
               <div class="pub-authors">Weber, G.; <span class="me">Hadler, N.</span>; Xie, T.; Chen, J.; Hnatyshyn, R.</div>
+              <details class="cite">
+                <summary>BibTeX</summary>
+                <div class="cite-box">
+                  <button class="cite-copy" type="button" hidden>Copy</button>
+                  <pre><code>@software{weber2025landscaper,
+  author    = {Weber, G. and Hadler, N. and Xie, T. and Chen, J. and Hnatyshyn, R.},
+  title     = {{Landscaper v1}},
+  year      = {2025},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.15874987}
+}</code></pre>
+                </div>
+              </details>
             </div>
           </li>
         </ul>
@@ -144,7 +268,7 @@
             <span class="pub-year">2025</span>
             <div class="pub-body">
               <span class="conf-kind">Oral</span>
-              <a class="pub-title" href="https://www.rscbmcs.org/events/aichem8/" target="_blank" rel="noreferrer">A 3D, Structure-Based, Deep Learning Approach for Predicting the Regioselectivity of Olefin Hydroformylation</a>
+              <a class="pub-title" href="https://www.rscbmcs.org/events/aichem8/" rel="noreferrer">A 3D, Structure-Based, Deep Learning Approach for Predicting the Regioselectivity of Olefin Hydroformylation</a>
               <div class="pub-meta">8th Artificial Intelligence in Chemistry Symposium, Cambridge, UK, September 2025.</div>
               <div class="pub-authors"><span class="me">Hadler, N.</span></div>
             </div>
@@ -153,7 +277,7 @@
             <span class="pub-year">2025</span>
             <div class="pub-body">
               <span class="conf-kind">Invited poster</span>
-              <a class="pub-title" href="https://acs.digitellinc.com/p/s/predicting-the-regioselectivity-of-olefin-hydroformylation-using-machine-learning-620605" target="_blank" rel="noreferrer">Predicting the Regioselectivity of Olefin Hydroformylation with Machine Learning</a>
+              <a class="pub-title" href="https://acs.digitellinc.com/p/s/predicting-the-regioselectivity-of-olefin-hydroformylation-using-machine-learning-620605" rel="noreferrer">Predicting the Regioselectivity of Olefin Hydroformylation with Machine Learning</a>
               <div class="pub-meta"><em>Unlocking a New Era: How AI is Transforming Drug Discovery and Development Symposium</em>, ACS Spring 2025.</div>
               <div class="pub-authors"><span class="me">Hadler, N.</span></div>
             </div>
@@ -162,7 +286,7 @@
             <span class="pub-year">2024</span>
             <div class="pub-body">
               <span class="conf-kind">Poster</span>
-              <a class="pub-title" href="https://www.bayareachemistrysymposium.com/2024-program" target="_blank" rel="noreferrer">Predicting the Regioselectivity of Olefin Hydroformylation with Machine Learning</a>
+              <a class="pub-title" href="https://www.bayareachemistrysymposium.com/2024-program" rel="noreferrer">Predicting the Regioselectivity of Olefin Hydroformylation with Machine Learning</a>
               <div class="pub-meta">Bay Area Chemistry Symposium, 2024.</div>
               <div class="pub-authors"><span class="me">Hadler, N.</span></div>
             </div>
@@ -170,14 +294,14 @@
         </ul>
 
         <p class="section-intro" style="margin-top: 48px">
-          A more complete list is on <a href="https://scholar.google.com/citations?user=IBnzxfkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>.
+          A more complete list is on <a href="https://scholar.google.com/citations?user=IBnzxfkAAAAJ&amp;hl=en" rel="noreferrer">Google Scholar</a>.
         </p>
       </section>
     </main>
 
     <footer class="footer">
       <p class="footer-role">Nicholas Hadler &middot; PhD candidate, Hartwig Group, UC Berkeley</p>
-      <p class="footer-links"><a href="mailto:nhadler@berkeley.edu">nhadler@berkeley.edu</a> &middot; <a href="https://scholar.google.com/citations?user=IBnzxfkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Scholar</a> &middot; <a href="https://github.com/nhadler" target="_blank" rel="noreferrer">GitHub</a> &middot; <a href="https://www.linkedin.com/in/nicholas-hadler/" target="_blank" rel="noreferrer">LinkedIn</a> &middot; <a href="https://bsky.app/profile/nichadler.bsky.social" target="_blank" rel="noreferrer">Bluesky</a></p>
+      <p class="footer-links"><a href="mailto:nhadler@berkeley.edu">nhadler@berkeley.edu</a></p>
       <p class="footer-updated">Last updated December 2026</p>
     </footer>
   </div>
