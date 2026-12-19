@@ -352,6 +352,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   letter-spacing: -0.02em;
 }
 .hero-role {
+  font-family: var(--sans);
   font-size: var(--t-ui);
   color: var(--muted);
   margin: 0 0 16px;
@@ -361,6 +362,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Contact sits on the portrait's baseline rather than floating in the middle
    of an empty column. */
 .hero-email {
+  font-family: var(--sans);
   font-size: var(--t-ui);
   margin: 0 0 2px;
   padding-top: 2px;
@@ -397,6 +399,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: inline-block;
   margin-top: 6px;
   padding: 3px 0;
+  font-family: var(--sans);
   font-size: var(--t-ui);
   color: var(--muted);
   text-decoration: none;
@@ -409,6 +412,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   flex-wrap: wrap;
   gap: 2px 20px;
   margin: 13px 0 0;
+  font-family: var(--sans);
   font-size: var(--t-ui);
 }
 .social-link {
@@ -443,6 +447,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 /* ── Headings inside pages ────────────────────────────────────────────── */
 .subsection-title {
+  font-family: var(--sans);
   font-size: var(--t-h3);
   font-weight: 600;
   color: var(--ink);
