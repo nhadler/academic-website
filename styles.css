@@ -106,10 +106,13 @@
   /* Everything is set to the page's own width - the same width the rules
      under the navigation and above the footer span. */
   --column: 100%;
-  /* The rules under the navigation and above the footer span the shell. The
-     prose does not: it sits in its own measure, so the full width is left to
-     the rules. Measured at 19px, 640px runs to 67 characters a line. */
+  /* The rules under the navigation and above the footer span the shell.
+     --measure is what the publication rows and their figures take; the intro
+     copy sits in it too, at 19px and 62 characters a line. --prose is
+     narrower because the bio is set a step down, at the same size as the
+     author lists in the citations, and takes the same 520px cap they do. */
   --measure: 640px;
+  --prose: 520px;
   --portrait: 166px;
   --photo-gap: 24px;
   --gutter: 24px;
@@ -388,8 +391,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .hero-email a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .hero-email + .social-links { margin-top: 9px; }
 
+/* The prose takes the same 520px cap as the author lists in the citations.
+   It is set at the same step as those lists, and 17px across the full 640px
+   measure ran to 94 characters a line; at 520 it runs to 76. */
 .hero-body,
-.about-body { max-width: var(--measure); }
+.about-body { max-width: var(--prose); }
 .section-intro { max-width: var(--measure); }
 
 .hero-body p,
@@ -397,7 +403,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   margin: 0 0 18px;
   color: var(--ink);
   line-height: 1.55;
-  font-size: var(--t-body);
+  /* The same step as the author lists in the citations, so the prose and
+     the names read as one face at one size. Only the colour differs: the
+     bio is ink, an author list is muted. */
+  font-size: var(--t-md);
   /* Ragged right. A grotesque has even enough colour that justification buys
      nothing, and beside the floated portrait it bought visible rivers.
      Hyphenation stays on to keep the rag shallow, but only on words long
