@@ -23,32 +23,6 @@
   });
 })();
 
-/* The TOC figures are thumbnails so the list can be read in sequence. Each
-   one opens to full width on click. The button is built here rather than in
-   the markup so that without script the figure stays a plain image instead of
-   a control that does nothing. */
-(function () {
-  var figs = document.querySelectorAll('.pub-toc');
-  for (var i = 0; i < figs.length; i++) {
-    (function (fig) {
-      var img = fig.querySelector('img');
-      if (!img) return;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pub-toc-btn';
-      btn.setAttribute('aria-expanded', 'false');
-      /* The figure's own alt text names the control; nothing new is invented. */
-      btn.setAttribute('aria-label', img.getAttribute('alt') || 'Figure');
-      img.parentNode.insertBefore(btn, img);
-      btn.appendChild(img);
-      btn.addEventListener('click', function () {
-        var open = fig.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    })(figs[i]);
-  }
-})();
-
 (function () {
   if (!navigator.clipboard || !navigator.clipboard.writeText) return;
 

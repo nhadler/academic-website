@@ -595,10 +595,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Figures sit on a light plate in both themes so journal art never
    punches a white hole in the dark page. */
 .pub-toc {
-  /* A thumbnail, not a plate. At full width every entry pushed the next
-     title a screen away and the list stopped being readable in sequence. */
-  max-width: 240px;
-  margin: 14px auto 4px;
+  /* Full measure, so the figure's edges line up with the title and the
+     author list. Held to 240px and centred it left a dead band either side,
+     and at that size the artwork was decoration nobody could read. */
+  max-width: 100%;
+  margin: 16px 0 4px;
   background: var(--plate);
   border-radius: 4px;
   padding: 10px 0;
@@ -607,26 +608,6 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   width: 100%;
   height: auto;
   display: block;
-}
-/* The thumbnail opens to full width. The button is added by script, so with
-   no script the figure is simply a small static image rather than a control
-   that does nothing. */
-.pub-toc-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-  font: inherit;
-  color: inherit;
-}
-.pub-toc.is-open { max-width: 100%; }
-.pub-toc.is-open .pub-toc-btn { cursor: zoom-out; }
-.pub-toc-btn:focus { outline: none; }
-.pub-toc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) {
-  .pub-toc { transition: max-width 0.2s ease, background-color 0.22s ease; }
 }
 /* Unfiltered in both themes. The plate is the same white the figures are
    drawn on, so there is no rim where the two meet. */
@@ -821,11 +802,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────── */
-/* Wide: the year moves into a true outer column and the figures grow, so the
-   shell's extra width carries content instead of air. */
+/* Wide: the year moves into a true outer column, so the shell's extra width
+   carries content instead of air. */
 @media (min-width: 1180px) {
   .pub-item, .conf-item { grid-template-columns: 92px minmax(0, 1fr); gap: 0 28px; }
-  .pub-toc { max-width: 260px; }
 }
 
 @media (max-width: 720px) {
