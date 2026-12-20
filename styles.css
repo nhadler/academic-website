@@ -334,9 +334,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: block;
   border-radius: 2px;
 }
-[data-theme="dark"] .masthead-portrait img { filter: brightness(0.9); }
+/* The studio backdrop is near-white, which on a page at RGB 26 made the
+   portrait the brightest object on the screen. */
+[data-theme="dark"] .masthead-portrait img { filter: brightness(0.72) contrast(1.03); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.9); }
+  :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.72) contrast(1.03); }
 }
 
 /* The name alone gets this treatment. Every page title - About and
@@ -423,7 +425,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 20px;
+  /* The row gap matters only when these wrap, which they do on a phone:
+     at 2px the fourth link read as a stray under the third. */
+  gap: 10px 20px;
   margin: 13px 0 0;
   font-family: var(--text);
   font-size: var(--t-ui);
@@ -539,7 +543,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .pub-title:hover { color: var(--accent); text-decoration-color: var(--accent); }
 /* A talk with no page of its own: a title, not a link. */
-.pub-title.is-plain { text-decoration: none; color: var(--ink); }
+/* A presentation with no URL behind it. Same size and weight as a linked
+   title so the list still reads as one column, but no underline and no
+   hover - there is nothing to go to. */
+.pub-title.is-plain { text-decoration: none; color: var(--ink); cursor: default; }
+.pub-title.is-plain:hover { color: var(--ink); }
 
 .pub-meta {
   font-size: var(--t-md);
@@ -569,7 +577,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  /* A note about where the title above points, not a control. Lighter than
+     the text it follows so it never reads as a second link. */
   color: var(--muted);
+  font-weight: 500;
   vertical-align: 1px;
   margin-left: 3px;
 }
@@ -581,29 +592,62 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  /* Muted, not accent: this is a label saying what the talk was, not a link.
+     Nothing on the page wears the link colour unless it is clickable. */
+  color: var(--muted);
   margin-bottom: 4px;
 }
 
 /* Figures sit on a light plate in both themes so journal art never
    punches a white hole in the dark page. */
 .pub-toc {
-  margin: 26px 0 4px;
+  /* A thumbnail, not a plate. At full width every entry pushed the next
+     title a screen away and the list stopped being readable in sequence. */
+  max-width: 240px;
+  margin: 14px 0 4px;
   background: var(--plate);
   border-radius: 4px;
   padding: 10px 0;
-  max-width: 520px;
 }
 .pub-toc img {
   width: 100%;
   height: auto;
   display: block;
 }
-[data-theme="dark"] .pub-toc img { filter: brightness(0.92); }
-[data-theme="dark"] .pub-toc { background: #f2f0ec; padding: 14px; }
+/* The thumbnail opens to full width. The button is added by script, so with
+   no script the figure is simply a small static image rather than a control
+   that does nothing. */
+.pub-toc-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+.pub-toc.is-open { max-width: 100%; }
+.pub-toc.is-open .pub-toc-btn { cursor: zoom-out; }
+.pub-toc-btn:focus { outline: none; }
+.pub-toc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pub-toc { transition: max-width 0.2s ease, background-color 0.22s ease; }
+}
+/* The filter goes on the figure, not the image, and the plate is the same
+   white the figures are drawn on - otherwise the plate and the artwork land
+   on different values and a lighter rim shows around every figure. */
+[data-theme="dark"] .pub-toc {
+  background: #ffffff;
+  padding: 14px;
+  filter: brightness(0.82);
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pub-toc img { filter: brightness(0.92); }
-  :root:not([data-theme="light"]) .pub-toc { background: #f2f0ec; padding: 14px; }
+  :root:not([data-theme="light"]) .pub-toc {
+    background: #ffffff;
+    padding: 14px;
+    filter: brightness(0.82);
+  }
 }
 
 /* ── Intro copy ───────────────────────────────────────────────────────── */
@@ -655,6 +699,29 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 .cite > summary::-webkit-details-marker { display: none; }
+/* F10: a disclosure with no affordance is a dead end. The caret turns down
+   when the entry is open. */
+.cite > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0; height: 0;
+  margin-right: 7px;
+  vertical-align: 2px;
+  border-left: 4px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.15s ease;
+}
+.cite[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .cite > summary::before { transition: none; }
+}
+.cite > summary:focus { outline: none; }
+.cite > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 .cite > summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .cite[open] > summary { color: var(--ink-2); }
 
@@ -698,12 +765,78 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .cite-copy:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .cite-copy.is-done { color: var(--accent); text-decoration-color: var(--accent); }
 
+/* Announced to assistive technology, never shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A section the jump navigation sends focus to. It takes focus so the
+   keyboard lands where the eye does, but it is not a control, so it shows
+   no ring. */
+.subsection-title:focus { outline: none; }
+
+/* F30: the scheme change is a hard cut without this. Colour only - nothing
+   that could make the page feel slow - and off entirely for anyone who asks
+   for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  body, .footer, .pub-item, .conf-item, .cite-box, .pub-toc, .section {
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  }
+}
+
+/* F12: the publications page runs past six thousand pixels. */
+.to-top {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 4px 0;
+  min-height: 24px;
+  font-family: var(--text);
+  font-size: var(--t-sm);
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.to-top:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* F28: replaces the one inline style in the codebase. */
+.section-intro.is-spaced { margin-top: 48px; }
+
+/* F16: printed from dark mode the page came out blank, and every BibTeX
+   block printed closed. */
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #ffffff; --paper: #ffffff; --ink: #000000; --ink-2: #222222;
+    --muted: #444444; --line: #cccccc; --accent: #000000; --accent-2: #000000;
+    --plate: #ffffff;
+  }
+  body { background: #fff; color: #000; }
+  .topnav, .theme-toggle, .jump-nav, .to-top, .cite-copy, .skip-link { display: none; }
+  /* Every entry prints with its citation open. */
+  .cite[open] > summary, .cite > summary { display: none; }
+  .cite > .cite-box, details .cite-box { display: block !important; }
+  .cite-box { background: none; border: 1px solid #ccc; }
+  .pub-toc { display: none; }
+  [data-theme="dark"] .masthead-portrait img,
+  [data-theme="dark"] .pub-toc { filter: none; }
+  .pub-item, .conf-item { break-inside: avoid; page-break-inside: avoid; }
+  a { color: #000; }
+  .section + .section { border-top: 1px solid #ccc; }
+}
+
 /* ── Breakpoints ──────────────────────────────────────────────────────── */
 /* Wide: the year moves into a true outer column and the figures grow, so the
    shell's extra width carries content instead of air. */
 @media (min-width: 1180px) {
   .pub-item, .conf-item { grid-template-columns: 92px minmax(0, 1fr); gap: 0 28px; }
-  .pub-toc { max-width: 560px; }
+  .pub-toc { max-width: 260px; }
 }
 
 @media (max-width: 720px) {
@@ -734,11 +867,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   }
   .subsection-title { margin-top: 40px; }
   .topnav { gap: 18px; }
-  .contact-list a {
-  display: inline-block;
-  padding: 3px 0;
-}
-.contact-list .k { width: 72px; }
+  .contact-list .k { width: 72px; }
   .pub-item, .conf-item {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;

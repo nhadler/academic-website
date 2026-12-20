@@ -25,11 +25,23 @@
     return mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
   }
 
-  var LABELS = {
-    auto: 'Color scheme: auto, following your system. Activate for light.',
-    light: 'Color scheme: light. Activate for dark.',
-    dark: 'Color scheme: dark. Activate to follow your system.'
+  /* The cycle is computed, not fixed, so the first press always changes
+     something you can see. A fixed auto -> light -> dark order meant that on
+     a light system the first press moved auto to light and looked broken. */
+  function nextMode(mode) {
+    var sys = media.matches ? 'dark' : 'light';
+    var opposite = sys === 'dark' ? 'light' : 'dark';
+    if (mode === 'auto') return opposite;
+    if (mode === opposite) return sys;
+    return 'auto';
+  }
+
+  var NAMES = {
+    auto: 'auto, following your system',
+    light: 'light',
+    dark: 'dark'
   };
+  var TARGETS = { auto: 'to follow your system', light: 'for light', dark: 'for dark' };
 
   /* The icon alone cannot distinguish three states, so the current one is
      named in text beside it as well. */
@@ -38,8 +50,9 @@
   function label(mode) {
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
-    btn.setAttribute('aria-label', LABELS[mode]);
-    btn.setAttribute('title', LABELS[mode]);
+    var text = 'Color scheme: ' + NAMES[mode] + '. Activate ' + TARGETS[nextMode(mode)] + '.';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
     var word = btn.querySelector('.theme-word');
     if (word) word.textContent = WORDS[mode];
   }
@@ -62,12 +75,14 @@
 
   if (media.addEventListener) {
     media.addEventListener('change', function () {
-      if (getMode() === 'auto') apply();
+      /* Even when the mode is explicit, the label names the next step, and
+         the next step depends on what the system is doing. */
+      if (getMode() === 'auto') apply(); else label(getMode());
     });
   }
 
   window.cycleTheme = function () {
-    var next = { auto: 'light', light: 'dark', dark: 'auto' }[getMode()];
+    var next = nextMode(getMode());
     store(next === 'auto' ? null : next);
     apply();
   };
