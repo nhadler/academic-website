@@ -334,12 +334,6 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: block;
   border-radius: 2px;
 }
-/* The studio backdrop is near-white, which on a page at RGB 26 made the
-   portrait the brightest object on the screen. */
-[data-theme="dark"] .masthead-portrait img { filter: brightness(0.72) contrast(1.03); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .masthead-portrait img { filter: brightness(0.72) contrast(1.03); }
-}
 
 /* The name alone gets this treatment. Every page title - About and
    Publications both - is --t-h2: a heading that changes size from page to
@@ -604,7 +598,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   /* A thumbnail, not a plate. At full width every entry pushed the next
      title a screen away and the list stopped being readable in sequence. */
   max-width: 240px;
-  margin: 14px 0 4px;
+  margin: 14px auto 4px;
   background: var(--plate);
   border-radius: 4px;
   padding: 10px 0;
@@ -634,19 +628,16 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .pub-toc { transition: max-width 0.2s ease, background-color 0.22s ease; }
 }
-/* The filter goes on the figure, not the image, and the plate is the same
-   white the figures are drawn on - otherwise the plate and the artwork land
-   on different values and a lighter rim shows around every figure. */
+/* Unfiltered in both themes. The plate is the same white the figures are
+   drawn on, so there is no rim where the two meet. */
 [data-theme="dark"] .pub-toc {
   background: #ffffff;
   padding: 14px;
-  filter: brightness(0.82);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pub-toc {
     background: #ffffff;
     padding: 14px;
-    filter: brightness(0.82);
   }
 }
 
@@ -824,8 +815,6 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .cite > .cite-box, details .cite-box { display: block !important; }
   .cite-box { background: none; border: 1px solid #ccc; }
   .pub-toc { display: none; }
-  [data-theme="dark"] .masthead-portrait img,
-  [data-theme="dark"] .pub-toc { filter: none; }
   .pub-item, .conf-item { break-inside: avoid; page-break-inside: avoid; }
   a { color: #000; }
   .section + .section { border-top: 1px solid #ccc; }
