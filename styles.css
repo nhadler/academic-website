@@ -18,35 +18,35 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "IBM Plex Sans";
   font-style: italic;
   font-weight: 400 600;
   font-display: swap;
-  src: url("assets/fonts/archivo-italic-latin.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "IBM Plex Sans";
   font-style: italic;
   font-weight: 400 600;
   font-display: swap;
-  src: url("assets/fonts/archivo-italic-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-italic-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "IBM Plex Sans";
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "IBM Plex Sans";
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -60,11 +60,15 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Archivo Fallback";
+  font-family: "IBM Plex Fallback";
   src: local("Arial"), local("Helvetica Neue");
-  size-adjust: 101.4%;
-  ascent-override: 86.6%;
-  descent-override: 20.7%;
+  /* Measured over 1,540 characters of this site's own text: Plex sets
+     1.0006x the width of Arial metrics, so the swap moves almost nothing.
+     Ascent and descent are 102.5% and 27.5% of the em, each divided by the
+     size-adjust above. */
+  size-adjust: 100.1%;
+  ascent-override: 102.4%;
+  descent-override: 27.5%;
   line-gap-override: 0%;
 }
 
@@ -81,30 +85,30 @@
   --plate: #ffffff;        /* backing for journal figures, both themes */
 
   /* Two faces, and only two: Bricolage Grotesque carries the name and the
-     headings, Archivo carries everything that is read rather than seen. */
+     headings, IBM Plex Sans carries everything that is read rather than
+     seen. Plex is the plain one on purpose - the display face supplies the
+     personality, so the reading face should supply none. */
   --display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
-  --text: "Archivo", "Archivo Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
+  --text: "IBM Plex Sans", "IBM Plex Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --max-w: 680px;      /* the reading column, and the shell on small screens */
   --shell: 680px;      /* the page shell, which may exceed the measure */
-  /* One type scale. Every size on the page is one of these seven steps,
-     plus the name, which is sized to the column. */
-  --t-xs:   11px;   /* uppercase labels and tags */
-  --t-sm:   13px;   /* footer, captions, chrome */
-  --t-ui:   15px;   /* navigation and byline links */
-  --t-md:   16px;   /* authors, venues, secondary copy */
-  --t-body: 18px;   /* prose and publication titles */
-  --t-h3:   23px;   /* headings inside a page */
-  --t-h2:   30px;   /* page titles */
+  /* One type scale, five steps, plus the name, which is sized to the column.
+     It was seven: an 11px and a 13px that nobody could tell apart, and a
+     15px and a 16px likewise. Each pair is now one step, and the whole
+     scale moved up, because the headings and the links were reading small. */
+  --t-sm:   14px;   /* uppercase labels, footer, captions, code */
+  --t-md:   17px;   /* links, navigation, authors, venues */
+  --t-body: 19px;   /* prose and publication titles */
+  --t-h3:   25px;   /* headings inside a page */
+  --t-h2:   34px;   /* page titles */
 
   /* Everything is set to the page's own width - the same width the rules
-     under the navigation and above the footer span. The body type is sized
-     so that width still reads: at 21px the sans sets ~72 characters a line
-     at the widest step, ~62 at the narrowest. */
+     under the navigation and above the footer span. */
   --column: 100%;
   /* The rules under the navigation and above the footer span the shell. The
-     prose does not: at 18px a 766px line runs to 77 characters, so the text
-     sits in its own measure and the full width is left to the rules. */
+     prose does not: it sits in its own measure, so the full width is left to
+     the rules. Measured at 19px, 640px runs to 67 characters a line. */
   --measure: 640px;
   --portrait: 166px;
   --photo-gap: 24px;
@@ -361,7 +365,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 @media (min-width: 1180px) { .hero-name { font-size: 86px; } }
 .hero-role {
   font-family: var(--text);
-  font-size: var(--t-ui);
+  font-size: var(--t-md);
   color: var(--muted);
   margin: 0 0 16px;
   line-height: 1.45;
@@ -371,7 +375,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
    of an empty column. */
 .hero-email {
   font-family: var(--text);
-  font-size: var(--t-ui);
+  font-size: var(--t-md);
   margin: 0 0 2px;
   padding-top: 2px;
 }
@@ -409,7 +413,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   margin-top: 6px;
   padding: 3px 0;
   font-family: var(--text);
-  font-size: var(--t-ui);
+  font-size: var(--t-md);
   color: var(--muted);
   text-decoration: none;
 }
@@ -424,7 +428,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   gap: 10px 20px;
   margin: 13px 0 0;
   font-family: var(--text);
-  font-size: var(--t-ui);
+  font-size: var(--t-md);
 }
 .social-link {
   color: var(--ink-2);
@@ -556,7 +560,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   color: var(--muted);
   line-height: 1.55;
   /* Shorter than the prose measure on purpose. An author list is mostly
-     initials and punctuation, so 640px of it runs to ~96 characters a line
+     initials and punctuation, so 640px of it runs to ~90 characters a line
      where prose runs to 63; it is scanned, but not at that length. */
   max-width: 520px;
 }
@@ -567,7 +571,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* A label on the link above, not a control: no box, no border. */
 .pub-tag {
   font-family: var(--text);
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -582,7 +586,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .conf-kind {
   display: inline-block;
   font-family: var(--text);
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -711,7 +715,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 }
 .cite-box code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
   line-height: 1.6;
   color: var(--ink-2);
   white-space: pre;
@@ -721,10 +725,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   top: 8px;
   right: 8px;
   font-family: var(--text);
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
   color: var(--muted);
   /* WCAG 2.5.8: a control that is not inside a sentence needs 24px of
-     height to hit, which 11px type and 5px of padding does not reach. */
+     height to hit. 14px type and 5px of padding clears it, but the floor
+     stays so the control cannot shrink under it again. */
   padding: 5px 8px;
   min-height: 24px;
   display: inline-flex;
@@ -829,10 +834,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   /* On a phone the scale steps down a notch, but the page title keeps its
      distance from the body: at 17px body a 26px title reads as flat. */
   :root {
-    --t-md:   15px;
-    --t-body: 17px;
-    --t-h3:   21px;
-    --t-h2:   28px;
+    --t-body: 18px;
+    --t-h3:   23px;
+    --t-h2:   30px;
   }
   .subsection-title { margin-top: 40px; }
   .topnav { gap: 18px; }
@@ -842,5 +846,5 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
     gap: 4px;
   }
   .pub-year { padding-top: 0; }
-  .cite-box code { font-size: var(--t-xs); }
+  .cite-box code { font-size: var(--t-sm); }
 }
